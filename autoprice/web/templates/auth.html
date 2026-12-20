@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Регистрация' if mode == 'register' else 'Вход' }} · AutoPrice{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-intro">
+    <h1>Узнай стоимость<br>автомобиля.</h1>
+    <p>Оценка по техническим характеристикам с помощью машинного обучения.</p>
+    <div class="historical-note">Учебная модель использует объявления Великобритании, обновлённые в 2020 году. Результат не является текущей рыночной ценой.</div>
+  </div>
+  <section class="panel auth-panel">
+    <h2>{{ 'Создать аккаунт' if mode == 'register' else 'Вход в аккаунт' }}</h2>
+    <p class="text-secondary mb-4">{{ 'Регистрируйся, чтобы сохранять прогнозы.' if mode == 'register' else 'Войди, чтобы продолжить.' }}</p>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      {% for field in [form.username, form.password] %}
+        <div class="mb-3">
+          {{ field.label(class_='form-label') }}
+          {{ field(class_='form-control', autocomplete='username' if field.name == 'username' else ('new-password' if mode == 'register' else 'current-password')) }}
+          {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if mode == 'register' %}<p class="small text-secondary">Логин — от 3 символов, пароль — от 8.</p>{% endif %}
+      <button class="btn btn-primary w-100">{{ 'Зарегистрироваться' if mode == 'register' else 'Войти' }}</button>
+    </form>
+    <div class="mt-4 text-center small">
+      {% if mode == 'register' %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>
+      {% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

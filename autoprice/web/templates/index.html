@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Оценка автомобиля · AutoPrice{% endblock %}
+{% block content %}
+<header class="page-heading">
+  <h1>Оценка автомобиля</h1>
+  <p>Укажи характеристики автомобиля, чтобы рассчитать его стоимость.</p>
+</header>
+<div class="row g-4 align-items-start">
+  <div class="col-lg-7">
+    <section class="panel">
+      <h2>Характеристики</h2>
+      <form method="post" class="row g-3 mt-2">
+        {{ form.hidden_tag() }}
+        {% for field in [form.vehicle, form.year, form.mileage_km, form.fuel_type, form.transmission, form.engine_size] %}
+          <div class="col-md-6">
+            {{ field.label(class_='form-label') }}
+            {{ field(class_='form-select' if field.type == 'SelectField' else 'form-control') }}
+            {% if field.name == 'engine_size' %}<div class="form-text">0–6,6 л (0 — если объём не указан)</div>{% endif %}
+            {% if field.name == 'year' %}<div class="form-text">2000–2020</div>{% endif %}
+            {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <div class="col-12 pt-2">{{ form.submit(class_='btn btn-primary w-100') }}</div>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <section class="panel result-panel">
+      <h2>Прогноз стоимости</h2>
+      {% if price is not none %}
+        <div class="price">£{{ "{:,.2f}".format(price) }}</div>
+        <p>Фунты стерлингов · объявления Великобритании, 2020</p>
+        <a class="btn btn-outline-light" href="{{ url_for('history') }}">История прогнозов</a>
+      {% else %}
+        <div class="price-placeholder">—</div>
+        <p>Заполни характеристики и нажми «Рассчитать стоимость».</p>
+      {% endif %}
+    </section>
+    <section class="panel mt-4">
+      <h2>О модели</h2>
+      <p class="mb-0 text-secondary">Случайный лес обучен на открытом датасете 100,000 UK Used Car Data set. Сервис предназначен для учебной демонстрации, а не для текущей оценки российского рынка.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

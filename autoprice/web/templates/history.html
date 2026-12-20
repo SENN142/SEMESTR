@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}История · AutoPrice{% endblock %}
+{% block content %}
+<header class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-3">
+  <div><h1>История прогнозов</h1><p>Все оценки, сохранённые в твоём аккаунте.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Новая оценка</a>
+</header>
+<section class="panel">
+{% if items %}
+<div class="table-responsive">
+<table class="table align-middle mb-0">
+  <thead><tr><th>Автомобиль</th><th>Характеристики</th><th>Дата</th><th class="text-end">Цена</th></tr></thead>
+  <tbody>
+  {% for item in items %}
+  <tr>
+    {% if item.input_data.vehicle is defined %}
+      <td class="fw-semibold">{{ item.input_data.vehicle }}<br><span class="text-secondary small">{{ item.input_data.year }} г.</span></td>
+      <td>{{ fuels[item.input_data.fuel_type] }}, {{ transmissions[item.input_data.transmission] }}<br><span class="text-secondary small">{{ item.input_data.mileage_km }} км · {{ item.input_data.engine_size }} л</span></td>
+      <td class="text-secondary">{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td class="text-end fw-semibold">£{{ "{:,.2f}".format(item.prediction) }}<br><span class="text-secondary small">GBP · 2020</span></td>
+    {% else %}
+      <td class="fw-semibold">{{ item.input_data.make|title }}</td>
+      <td>Прежняя модель (1985)<br><span class="text-secondary small">{{ item.input_data.engine_size }} куб. дюйм. · {{ item.input_data.horsepower }} л. с.</span></td>
+      <td class="text-secondary">{{ item.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td class="text-end fw-semibold">${{ "{:,.2f}".format(item.prediction) }}<br><span class="text-secondary small">USD · 1985</span></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="text-center py-5"><h2>Прогнозов пока нет</h2><p class="text-secondary">Сделай первую оценку автомобиля.</p><a href="{{ url_for('index') }}" class="btn btn-primary">Рассчитать стоимость</a></div>
+{% endif %}
+</section>
+{% endblock %}
