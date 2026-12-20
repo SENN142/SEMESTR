@@ -1,0 +1,30 @@
+{
+  "name": "RandomForestRegressor",
+  "version": "2.0.0",
+  "dataset": "100,000 UK Used Car Data set",
+  "source_updated": "2020-07-04",
+  "market": "United Kingdom",
+  "currency": "GBP",
+  "year_range": [
+    2000,
+    2020
+  ],
+  "features": {
+    "vehicle": "string",
+    "fuel_type": "string",
+    "transmission": "string",
+    "year": "integer",
+    "mileage_km": "integer",
+    "engine_size": "number"
+  },
+  "metrics": {
+    "mae": 1650.95,
+    "r2": 0.922
+  },
+  "rows_raw": 99187,
+  "rows_clean": 97488,
+  "rows_train": 77971,
+  "rows_test": 19517,
+  "vehicle_count": 191,
+  "random_state": 42
+}
